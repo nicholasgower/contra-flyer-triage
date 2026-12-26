@@ -1,0 +1,47 @@
+# Build output
+.gradle/
+build/
+.kotlin/
+.cxx/
+captures/
+
+# Local settings
+local.properties
+.idea/
+*.iml
+.vscode/
+.openchamber/
+.opencode/
+.env
+.env.*
+
+# Signing keys and secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+google-services.json
+
+# Photos and trial recordings stay on the developer's computer
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.heif
+*.dng
+*.mp4
+*.mov
+/photos/
+/trial-data/
+
+# Packages are published through GitHub Releases
+*.apk
+*.aab
+
+.DS_Store
+Thumbs.db
