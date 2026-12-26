@@ -24,7 +24,12 @@ jobs:
           java-version: 25
           cache: gradle
       - name: Build, test and lint
-        run: ./gradlew assembleDebug test lint
+        run: ./gradlew assembleDebug assembleDebugAndroidTest test lint
+      - name: Check that the app cannot use the internet
+        run: |
+          permissions=$("$ANDROID_HOME"/build-tools/36.0.0/aapt2 dump permissions app/build/outputs/apk/debug/app-debug.apk)
+          echo "$permissions"
+          ! grep -q 'android.permission.INTERNET' <<< "$permissions"
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
